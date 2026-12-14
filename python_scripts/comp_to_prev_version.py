@@ -22,11 +22,16 @@ def find_previous_version(observable, setup, filename):
     '''
 
     labeled_ref_data = []
-    pattern = os.path.dirname(os.path.abspath(__file__)) + '/../test/old_results/*/' + observable + '/' + setup + filename
+    old_results_dir = os.path.normpath(os.path.join(
+        os.path.dirname(os.path.abspath(__file__)), '..', 'test', 'old_results'))
+    pattern = os.path.join(old_results_dir, '*', observable, setup + filename)
     for path in glob(pattern):
         if not filename in path:
             continue
-        label = [i for i in path.split('/') if 'SMASH' in i][0]
+        # The label is the version folder directly below old_results (e.g.
+        # 'SMASH-3.3'). Do not search the absolute path for 'SMASH', as any
+        # parent directory containing that string would be picked up instead.
+        label = os.path.relpath(path, old_results_dir).split(os.sep)[0]
 
         ref_data = load_table(path)
         labeled_ref_data.append((label, ref_data))

@@ -18,6 +18,7 @@ Also possible, but for this project less relevant, is `Deprecated` for soon-to-b
 
 ## Unreleased
 
+:sos: Legend label of previous-version results showed `SMASH` instead of e.g. `SMASH-3.3` when the analysis was run from a path containing `SMASH`, which could also select the wrong previous version for comparison ([#92](https://github.com/smash-transport/smash-analysis/issues/92))
 
 ## SMASH-analysis-3.3
 Date: 2025-12-13
